@@ -1,0 +1,7 @@
+{
+  "name": "repoOps",
+  "ecosystem": "ops-universe",
+  "maturity": "developer-preview",
+  "schemaVersion": 1,
+  "palette": "repoOps"
+}
