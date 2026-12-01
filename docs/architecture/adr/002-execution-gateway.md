@@ -1,0 +1,5 @@
+# ADR 002 — exact-action execution gateway
+
+Status: candidate. Model suggestions have no authorization authority. A trusted operator supplies the approval record and repository policy; the gateway binds it to a payload hash, immutable repository ID, action category and observed SHA. Approvals expire within fifteen minutes. The local filesystem store exclusively reserves a repository and consumes an approval before calling an adapter. Uncertain outcomes require manual reconciliation; crash-left reservations are intentionally not reclaimed automatically.
+
+Trust boundary: callers must supply approvals from a trusted operator-controlled source and a bounded trusted adapter. This module does not authenticate operators, create approvals, implement provider sandboxing, enforce adapter runtime/API budgets, or integrate existing live write paths. No live adapter is included. Single-host storage is not a distributed lock or power-loss durability guarantee. Do not use shared or attacker-writable directories. Reconcile orphan locks and consumed records before any operator-approved recovery. No automatic merges. Rollback by reverting the PR; retain execution evidence.
